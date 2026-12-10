@@ -1,0 +1,4 @@
+outbox.log
+.env
+__pycache__/
+venv/
