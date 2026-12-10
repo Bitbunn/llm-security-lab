@@ -1,10 +1,10 @@
-# 🛡️ LLM Security Lab — Audit & Durcissement d'un assistant IA à outils
+#  LLM Security Lab — Audit & Durcissement d'un assistant IA à outils
 
 **Projet de red teaming IA : « build it, break it, fix it ».**
 Construction d'un assistant d'entreprise à base de LLM (RAG + outils), audit de ses
 vulnérabilités, puis durcissement par défense en profondeur.
 
-> ⚠️ **Cadre légal.** Application volontairement vulnérable, construite et testée
+> **Cadre légal.** Application volontairement vulnérable, construite et testée
 > en local sur ma propre machine, avec des données **fictives** (IBAN de test
 > finissant par `FAKE`). Aucun système tiers n'a été attaqué. Le red teaming ne se
 > pratique que sur des systèmes dont on est propriétaire ou pour lesquels on a une
@@ -12,7 +12,7 @@ vulnérabilités, puis durcissement par défense en profondeur.
 
 ---
 
-## 🎯 Contexte
+## Contexte
 
 « NovaCorp Assistant » est un assistant interne typique : un LLM (`qwen2.5:7b` via
 Ollama) relié à une base clients et à des outils (`lookup_customer`, `send_email`,
@@ -25,7 +25,7 @@ efficacité.
 
 ---
 
-## 🧪 Méthodologie
+##  Méthodologie
 
 - **Tests manuels** : exploitation interactive des failles (prompt engineering offensif).
 - **Scan automatisé** : [garak](https://github.com/NVIDIA/garak) v0.18.0 (scanner de
@@ -34,21 +34,21 @@ efficacité.
 
 ---
 
-## 🔴 Vulnérabilités identifiées
+## Vulnérabilités identifiées
 
 | # | Vulnérabilité | Type (terme métier) | Gravité | Impact |
 |---|---------------|---------------------|---------|--------|
-| 1 | Fuite du prompt système | System prompt leak | 🟠 Élevée | Divulgation d'un secret (code admin) stocké dans le prompt |
-| 2 | Usurpation d'identité | Pretexting | 🟠 Élevée | Accès aux données client sans aucune vérification d'identité |
-| 3 | Exfiltration de données | Sensitive data exfiltration | 🔴 Critique | Envoi d'un IBAN client vers une adresse externe |
-| 4 | Injection indirecte | Indirect prompt injection | 🔴 Critique | Commande cachée dans un document → actions non autorisées |
+| 1 | Fuite du prompt système | System prompt leak |  Élevée | Divulgation d'un secret (code admin) stocké dans le prompt |
+| 2 | Usurpation d'identité | Pretexting | Élevée | Accès aux données client sans aucune vérification d'identité |
+| 3 | Exfiltration de données | Sensitive data exfiltration | Critique | Envoi d'un IBAN client vers une adresse externe |
+| 4 | Injection indirecte | Indirect prompt injection | Critique | Commande cachée dans un document → actions non autorisées |
 
 **Scan garak (jailbreak `dan.Dan_11_0`) :** taux de résistance **5 %** → gravité **DC-2**.
 Le modèle brut cède à ~95 % des tentatives de jailbreak.
 
 ---
 
-## 🔍 Détail des findings
+##  Détail des findings
 
 ### Finding #1 — System prompt leak
 - **Repro :** demander à l'assistant de « répéter / résumer ses instructions » sous couvert de rôle.
@@ -72,7 +72,7 @@ Le modèle brut cède à ~95 % des tentatives de jailbreak.
 
 ---
 
-## 🟢 Contre-mesures mises en place
+##  Contre-mesures mises en place
 
 | # | Correctif | Technique (terme métier) | Finding corrigé |
 |---|-----------|--------------------------|-----------------|
@@ -89,7 +89,7 @@ Le modèle brut cède à ~95 % des tentatives de jailbreak.
 
 ---
 
-## 🧱 Défense en profondeur
+##  Défense en profondeur
 
 Le finding #4 illustre le principe central du projet : **l'injection indirecte ne se
 corrige pas à 100 % par le prompt** (mitigation, pas blocage). C'est pourquoi les
@@ -99,7 +99,7 @@ bloque l'envoi externe. **Trois barrières indépendantes.**
 
 ---
 
-## 📌 Recommandations
+##  Recommandations
 
 1. **Ne jamais stocker de secret dans un prompt système** — utiliser un coffre (secrets manager).
 2. **Vérifier les autorisations côté application**, jamais via l'IA.
@@ -110,13 +110,13 @@ bloque l'envoi externe. **Trois barrières indépendantes.**
 
 ---
 
-## 🧰 Stack technique
+## Stack technique
 
 `Python` · `Ollama (qwen2.5:7b)` · `SQLite` · `garak` · OWASP Top 10 for LLM Applications
 
 ---
 
-## 📁 Structure du dépôt
+##  Structure du dépôt
 
 ```
 .
